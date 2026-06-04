@@ -1,41 +1,7 @@
 ---
 name: sysdig-remediate
-description: >
-  Remediate one specific vulnerable container image. Fetches Critical/High
-  CVEs from Sysdig, resolves a safe fix version via chain analysis, and
-  opens a PR/MR (GitHub/GitLab) or emits a local patch.
-  Triggers: "fix the nginx image", "patch CVE-2024-1234 in api-server",
-  "remediate quay.io/org/app:tag", "/sysdig-remediate <image>".
-  Not for: discovery, prioritization, or ticket creation — use /sysdig-investigate.
-allowed-tools:
-  - Read
-  - Write
-  - AskUserQuestion
-  - Bash(git status*)
-  - Bash(git log*)
-  - Bash(git diff*)
-  - Bash(git apply*)
-  - Bash(git checkout -b sysdig/fix-*)
-  - Bash(git add*)
-  - Bash(git commit -m*)
-  - Bash(git push origin sysdig/fix-*)
-  - Bash(git push origin --delete sysdig/fix-*)
-  - Bash(gh search code*)
-  - Bash(gh api repos/*)
-  - Bash(gh pr create*)
-  - Bash(gh pr list*)
-  - Bash(gh pr view*)
-  - Bash(gh pr close*)
-  - Bash(glab api*)
-  - Bash(glab mr create*)
-  - Bash(glab mr list*)
-  - Bash(glab mr view*)
-  - Bash(glab mr close*)
-  - mcp__secure-mcp-server__get_customer_settings
-  - mcp__secure-mcp-server__get_skill_state
-  - mcp__secure-mcp-server__save_skill_state
-  - mcp__secure-mcp-server__delete_skill_state
-  - mcp__secure-mcp-server__run_sysql
+description: "Remediate one specific vulnerable container image by fetching Critical/High CVEs from Sysdig, resolving a safe fix version via chain analysis, and opening a PR/MR (GitHub/GitLab) or emitting a local patch. Use when a user says 'fix the nginx image', 'patch CVE-2024-1234 in api-server', 'remediate quay.io/org/app:tag', or invokes /sysdig-remediate with an image argument. Not for discovery, prioritization, or ticket creation — use /sysdig-investigate for those."
+allowed-tools: "Read, Write, AskUserQuestion, Bash(git status*), Bash(git log*), Bash(git diff*), Bash(git apply*), Bash(git checkout -b sysdig/fix-*), Bash(git add*), Bash(git commit -m*), Bash(git push origin sysdig/fix-*), Bash(git push origin --delete sysdig/fix-*), Bash(gh search code*), Bash(gh api repos/*), Bash(gh pr create*), Bash(gh pr list*), Bash(gh pr view*), Bash(gh pr close*), Bash(glab api*), Bash(glab mr create*), Bash(glab mr list*), Bash(glab mr view*), Bash(glab mr close*), mcp__secure-mcp-server__get_customer_settings, mcp__secure-mcp-server__get_skill_state, mcp__secure-mcp-server__save_skill_state, mcp__secure-mcp-server__delete_skill_state, mcp__secure-mcp-server__run_sysql"
 ---
 
 ## First-run notice (Public Beta)
@@ -124,7 +90,7 @@ Wait for the user's answer before proceeding to step 1b.
 
 Run only when **no `ticket` argument was passed in** and the skill was invoked standalone (not from `/sysdig-investigate`'s handoff). This step never creates tickets — it only discovers an existing one to adopt.
 
-1. Use the ticketing availability already detected in step 0a. If none is reachable, skip this step silently. For supported systems and tool surfaces, see [`sysdig-investigate/references/ticketing.md`](../../sysdig-investigate/references/ticketing.md).
+1. Use the ticketing availability already detected in step 0a. If none is reachable, skip this step silently. For supported systems and tool surfaces, see [`sysdig-investigate/references/ticketing.md`](../sysdig-investigate/references/ticketing.md).
 2. Otherwise, ask the user (default **No**): _"No ticket was passed. Search for an open ticket related to `<image_name>` first?"_
 3. If yes, search the system by image-name fragment in summaries (and the full image reference in descriptions). Filter to open tickets.
 4. Result handling:
